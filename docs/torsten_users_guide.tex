@@ -4,7 +4,7 @@
               \newcommand\subtitle[1]{\newcommand\mrgsubtitle{#1}}
 \newcommand\mrgproject{}
 \newcommand\mrgtitle{Torsten: A Pharmacokinetic/Pharmacodynamic Model Library for Stan}
-\newcommand\mrgsubtitle{\large{User's Guide} \linebreak (Torsten Version 0.92.0, Stan version 2.38.0)}
+\newcommand\mrgsubtitle{\large{User's Guide} \linebreak (Torsten Version 0.93.0, Stan version 2.40.0)}
 \include{mrgtitlepage}
 \usepackage{imakeidx}
 \makeindex
@@ -55,7 +55,7 @@
 \author{Yi Zhang}
 \date{\today}
 \title{Torsten: A Pharmacokinetic/Pharmacodynamic Model Library for Stan\\\medskip
-\large User's Guide \\  (Torsten Version 0.92.0, Stan version 2.38.0)}
+\large User's Guide \\  (Torsten Version 0.93.0, Stan version 2.40.0)}
 \hypersetup{
  pdfauthor={Yi Zhang},
  pdftitle={Torsten: A Pharmacokinetic/Pharmacodynamic Model Library for Stan},
@@ -72,7 +72,7 @@
 \chapter*{Development team}
 \label{sec:org5ae31e5}
 \begin{itemize}
-\item \href{}{William R. Gillespie} , \href{https://www.metrumrg.com/}{Metrum Research Group}
+\item \href{}{William R. Gillespie} , \href{https://www.metrumrg.com/}{Metrum Research Group} (retired)
 \item \href{mailto:yz@yizh.org}{Yi Zhang} , \href{https://www.iconplc.com/solutions/technologies/nonmem/}{ICON plc}
 \item \href{charles.margossian@stat.ubc.ca}{Charles Margossian} , \href{https://www.stat.ubc.ca/}{University of British Columbia}
 \end{itemize}
@@ -83,8 +83,8 @@ One may use the following to cite Torsten.
 \begin{minted}[breaklines=true,fontsize=\footnotesize,breakanywhere=true]{r}
 @misc{Torsten,
   author = {Torsten Development Team},
-  title = {Torsten: A Pharmacokinetic/Pharmacodynamic Model Library for Stan (v0.91.2)},
-  year  = {2025},
+  title = {Torsten: A Pharmacokinetic/Pharmacodynamic Model Library for Stan (v0.93.0)},
+  year  = {2026},
   url   = {https://github.com/metrumresearchgroup/Torsten},
 }
 \end{minted}
@@ -141,7 +141,7 @@ algorithm that was proven more efficient than commonly used Monte Carlo Markov C
 
 Torsten is a collection of Stan functions to facilitate analysis of
 pharmacometric data. Given an event schedule and an ODE system, it calculates amounts
-in each compartment. The current version includes \footnote{\textbf{WARNING:} The current version of Torsten is a \emph{prototype}. It is being released for review and comment, and to support limited research applications. It has not been rigorously tested and should not be used for critical applications without further testing or cross-checking by comparison with other methods. We encourage interested users to try Torsten out and are happy to assist. Please report issues, bugs, and feature requests on \href{https://github.com/metrumresearchgroup/stan}{our GitHub page}.}:
+in each compartment. The current version includes \footnote{\textbf{WARNING:} The current version of Torsten is a \emph{prototype}. It is being released for review and comment, and to support limited research applications. It has not been rigorously tested and should not be used for critical applications without further testing or cross-checking by comparison with other methods. We encourage interested users to try Torsten out and are happy to assist. Please report issues, bugs, and feature requests on \href{https://github.com/metrumresearchgroup/Torsten}{our GitHub page}.}:
 \begin{itemize}
 \item Specific linear compartment models:
 \begin{itemize}
@@ -169,7 +169,7 @@ All real variable arguments in Torsten functions can be passed as Stan \texttt{p
 \section{Implementation summary}
 \label{sec:orgabe7e42}
 \begin{itemize}
-\item Current Torsten v0.92.0 is based on Stan v2.38.0.
+\item Current Torsten v0.93.0 is based on Stan v2.40.0.
 \item All functions are programmed in C++ and are compatible
 with the Stan math automatic differentiation library \cite{carpenter15_stan_math_librar}
 \item One and two compartment models are based on analytical solutions of governing ODEs.
@@ -183,30 +183,20 @@ with the Stan math automatic differentiation library \cite{carpenter15_stan_math
 Our current plans for future development of Torsten include the
 following:
 \begin{itemize}
-\item Build a system to easily share packages of Stan functions
-(written in C++ or in the Stan language)
-\item Optimize Matrix exponential functions
-\begin{itemize}
-\item Function for the action of Matrix Exponential on a vector
-\item Hand-coded gradients
-\item Special algorithm for matrices with special properties
-\end{itemize}
-\item Develop new method for large-scale hierarchical models with costly
-ODE solving.
-\item Fix issue that arises when computing the adjoint of the lag time
-parameter (in a dosing compartment) evaluated at \(t_{\text{lag}} = 0\).
-\item Extend formal tests
-\begin{itemize}
-\item More unit tests and better CD/CI support.
-\item Comparison with simulations from the R package
-\texttt{mrgsolve} and the software NONMEM\textregistered{}
-\item Recruit non-developer users to conduct beta testing
-\end{itemize}
+\item Design and implement merge with upstream Stan.
 \end{itemize}
 
 \chapter{Changelog}
 \label{sec:org6ee814c}
 \begin{itemize}
+  \item Version 0.93.0 \textit{<2026-11-30 Mon>}
+    \begin{itemize}
+    \item Update to Stan version 2.40.0.
+    \end{itemize}
+  \item Version 0.92.1 \textit{<2026-11-27 Fri>}
+    \begin{itemize}
+    \item Fix rk45 integrator max step num exception bug.
+    \end{itemize}
   \item Version 0.92.0 \textit{<2026-03-27 Fri>}
 \begin{itemize}
 \item Update to Stan version 2.38.0.
@@ -420,25 +410,11 @@ for the lag time).
 
 \chapter{Installation}
 \label{sec:orgab04073}
-Currently Torsten is based on a forked version of Stan and hosted on GitHub
+Currently Torsten is hosted on GitHub as a forked version of Stan:
 \begin{itemize}
 \item \url{https://github.com/metrumresearchgroup/Torsten}
 \end{itemize}
-The latest v0.91.0 is
-compatible with Stan v2.33.1. Torsten can be accessed from
-command line for cmdstan interface and \texttt{cmdstanr}
-(\url{https://mc-stan.org/cmdstanr/}) for R interface. It requires
-a modern C++11 compiler as well as a Make utility. See \cite{cmdstan_team_2020} for details of installation and
-required toolchain. In particular, we recommend the folowing versions
-of C++ compilers:
-\begin{itemize}
-\item Linux: g++ >=7.5 or clang >=8.0,
-\item macOS: the XCode version of clang,
-\item Windows: g++ 8.1 (available with RTools 4.0).
-\end{itemize}
-
-On windows, the Make utility \texttt{mingw32-make} can be installed as part
-of RTools.
+The latest release contains Stan v2.40.0. Torsten releases contain the cmdstan interface for command line use. It can also be accessed through an \href{https://mc-stan.org/cmdstanr/}{R interface}. See \href{https://mc-stan.org/docs/cmdstan-guide/installation.html#cpp-toolchain}{Stan installation instruction} for toolchain requirement.
 
 \section{Command line interface}
 \label{sec:org703adfa}
@@ -479,11 +455,11 @@ add/edit \texttt{make/local}
 \begin{minted}[breaklines=true,fontsize=\footnotesize,breakanywhere=true]{sh}
 TORSTEN_MPI=1
 
-# path to MPI headers
+# path to MPI headers, e.g.:
 CXXFLAGS += -isystem /usr/local/include
-# if you are using Metrum's metworx platform, add MPICH3's
-# headers with
-# CXXFLAGS += -isystem /usr/local/mpich3/include
+
+# specify C++ compiler for TBB, as required by Stan
+TBB_CXX_TYPE=clang
 \end{minted}
 Note that currently \texttt{TORSTEN\_MPI} and \texttt{STAN\_MPI} flags
 conflict on processes management and cannot be used in a
